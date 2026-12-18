@@ -34,6 +34,12 @@
             placeholder="Your password"
           />
         </label>
+        <!-- Offer an explicit persistent sign-in choice. -->
+        <label class="remember-option">
+          <input type="hidden" name="rememberMe" value="false" />
+          <input type="checkbox" name="rememberMe" value="true" checked />
+          Keep me signed in for 30 days
+        </label>
         <button type="submit">Login</button>
         <p class="auth-switch">
           New customer? <a href="/register">Create account</a>

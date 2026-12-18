@@ -7,19 +7,23 @@ import {
 } from "./auth.model.js";
 import { audit } from "../store.js";
 
+// Define the persistent sign-in duration in milliseconds.
+const REMEMBER_ME_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
 // Issue a signed authentication token and set it in an HTTP-only cookie.
-export function signSession(res, user) {
+export function signSession(res, user, { rememberMe = true } = {}) {
   const token = jwt.sign(
     { id: user.id, name: user.name, email: user.email, role: user.role },
     environment.jwtSecret,
-    { expiresIn: "7d" },
+    { expiresIn: rememberMe ? "30d" : "7d" },
   );
-  res.cookie("token", token, {
+  const cookieOptions = {
     httpOnly: true,
     sameSite: "lax",
     secure: environment.nodeEnv === "production",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
+  };
+  if (rememberMe) cookieOptions.maxAge = REMEMBER_ME_MAX_AGE_MS;
+  res.cookie("token", token, cookieOptions);
   return token;
 }
 
@@ -43,6 +47,8 @@ export function register(req, res) {
 // Authenticate an existing customer or staff member.
 export function login(req, res) {
   const user = findUserByEmail(req.body.email || "");
+  const rememberMe =
+    req.body.rememberMe === true || req.body.rememberMe === "true";
   if (
     !verifyPassword(user, req.body.password || "") ||
     user.status !== "active"
@@ -52,7 +58,7 @@ export function login(req, res) {
       message: "Invalid email or password",
       error: { code: "INVALID_CREDENTIALS" },
     });
-  signSession(res, user);
+  signSession(res, user, { rememberMe });
   audit(user.id, "LOGIN", "authentication", { email: user.email });
   res.json({
     success: true,

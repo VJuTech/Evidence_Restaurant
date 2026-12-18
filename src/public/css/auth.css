@@ -73,6 +73,21 @@
   padding: 0 12px;
 }
 
+/* Keep the persistent sign-in option compact and accessible. */
+.auth-card .remember-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.auth-card .remember-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #ffc847;
+}
+
 .auth-card button {
   height: 50px;
   border: 0;
