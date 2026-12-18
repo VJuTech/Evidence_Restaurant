@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> | Evidence Restaurant</title>
-  <link rel="stylesheet" href="/public/css/base.css">
-  <link rel="stylesheet" href="/public/css/<%= page %>.css">
-</head>
-<body>
-  <%- body %>
-  <script src="/public/js/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %> | Evidence Restaurant</title>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link rel="stylesheet" href="/public/css/<%= page %>.css" />
+  </head>
+  <body>
+    <!-- Render the page-specific content supplied by the route. -->
+    <%- body %>
+    <!-- Load shared browser behavior after the page markup. -->
+    <script src="/public/js/app.js"></script>
+  </body>
 </html>

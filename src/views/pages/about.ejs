@@ -1,1 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %></title><link rel="stylesheet" href="/public/css/base.css"><link rel="stylesheet" href="/public/css/info-pages.css"></head><body><%- include('../partials/header') %><main class="info-page"><section class="info-hero"><p>Our Story</p><h1>Great food. Premium style. Genuine service.</h1><span>Evidence Restaurant brings memorable dining and contemporary clothing together in one trusted Nigerian shopping experience.</span></section><section id="values" class="value-grid"><article><b>01</b><h2>Quality First</h2><p>Fresh meals and carefully selected clothing, prepared and checked to meet a premium standard.</p></article><article><b>02</b><h2>Fast Fulfilment</h2><p>Order, prepare, package and deliver with clear tracking and accountable staff.</p></article><article><b>03</b><h2>Customer Trust</h2><p>Transparent prices, secure payments, protected accounts and responsive support.</p></article></section></main><%- include('../partials/footer') %><script src="/public/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link rel="stylesheet" href="/public/css/info-pages.css" />
+  </head>
+  <body>
+    <!-- Render the shared navigation. -->
+    <%- include('../partials/header') %>
+    <!-- Present the restaurant story and operating values. -->
+    <main class="info-page">
+      <section class="info-hero">
+        <p>Our Story</p>
+        <h1>Great food. Premium style. Genuine service.</h1>
+        <span
+          >Evidence Restaurant brings memorable dining and contemporary clothing
+          together in one trusted Nigerian shopping experience.</span
+        >
+      </section>
+      <section id="values" class="value-grid">
+        <article>
+          <b>01</b>
+          <h2>Quality First</h2>
+          <p>
+            Fresh meals and carefully selected clothing, prepared and checked to
+            meet a premium standard.
+          </p>
+        </article>
+        <article>
+          <b>02</b>
+          <h2>Fast Fulfilment</h2>
+          <p>
+            Order, prepare, package and deliver with clear tracking and
+            accountable staff.
+          </p>
+        </article>
+        <article>
+          <b>03</b>
+          <h2>Customer Trust</h2>
+          <p>
+            Transparent prices, secure payments, protected accounts and
+            responsive support.
+          </p>
+        </article>
+      </section>
+    </main>
+    <!-- Render the shared footer. -->
+    <%- include('../partials/footer') %>
+    <!-- Load shared browser behavior. -->
+    <script src="/public/js/app.js"></script>
+  </body>
+</html>

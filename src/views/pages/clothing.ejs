@@ -1,1 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %></title><link rel="stylesheet" href="/public/css/base.css"><link rel="stylesheet" href="/public/css/catalog.css"></head><body><%- include('../partials/header') %><main class="catalog-page"><div class="catalog-heading"><p>Evidence Wear</p><h1>Premium style for every occasion.</h1></div><div class="filter-bar"><input id="search" placeholder="Search clothing"><select id="sort"><option value="">Newest</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option></select><select id="size"><option value="">All sizes</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></div><section id="product-grid" class="product-grid"><p class="loading">Loading collection...</p></section></main><%- include('../partials/footer') %><script src="/public/js/catalog.js"></script><script src="/public/js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link rel="stylesheet" href="/public/css/catalog.css" />
+  </head>
+  <body>
+    <!-- Render the shared navigation. -->
+    <%- include('../partials/header') %>
+    <!-- Render clothing filters and the dynamically populated collection. -->
+    <main class="catalog-page">
+      <div class="catalog-heading">
+        <p>Evidence Wear</p>
+        <h1>Premium style for every occasion.</h1>
+      </div>
+      <div class="filter-bar">
+        <input id="search" placeholder="Search clothing" /><select id="sort">
+          <option value="">Newest</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option></select
+        ><select id="size">
+          <option value="">All sizes</option>
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+        </select>
+      </div>
+      <section id="product-grid" class="product-grid">
+        <p class="loading">Loading collection...</p>
+      </section>
+    </main>
+    <!-- Render the shared footer. -->
+    <%- include('../partials/footer') %>
+    <!-- Load catalog behavior before shared browser behavior. -->
+    <script src="/public/js/catalog.js"></script>
+    <script src="/public/js/app.js"></script>
+  </body>
+</html>

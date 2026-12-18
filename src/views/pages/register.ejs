@@ -1,32 +1,53 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title><%= title %></title>
-    <link rel="stylesheet" href="/public/css/base.css">
-    <link rel="stylesheet" href="/public/css/auth.css">
-</head>
-
-<body>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link rel="stylesheet" href="/public/css/auth.css" />
+  </head>
+  <body>
+    <!-- Present the customer registration form. -->
     <main class="auth-page">
-        <a class="auth-brand" href="/"><span>🍴</span><b>Evidence Restaurant</b></a>
-        <form id="register-form" class="auth-card">
-            <p class="eyebrow">Join Evidence</p>
-            <h1>Create your account</h1>
-            <label>Full name<input name="name" required placeholder="Your full name"></label>
-            <label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
-            <label>Phone number<input name="phone" required placeholder="08000000000"></label>
-            <label>Password<input type="password" name="password" required minlength="8" placeholder="Minimum 8 characters"></label>
-            <button type="submit">Create Account</button>
-            <p class="auth-switch">Already registered? <a href="/login">Sign in</a></p>
-            <p id="auth-message" class="auth-message"></p>
-        </form>
+      <a class="auth-brand" href="/"
+        ><span>🍴</span><b>Evidence Restaurant</b></a
+      >
+      <form id="register-form" class="auth-card">
+        <p class="eyebrow">Join Evidence</p>
+        <h1>Create your account</h1>
+        <label
+          >Full name<input name="name" required placeholder="Your full name"
+        /></label>
+        <label
+          >Email address<input
+            type="email"
+            name="email"
+            required
+            placeholder="you@example.com"
+        /></label>
+        <label
+          >Phone number<input name="phone" required placeholder="08000000000"
+        /></label>
+        <label
+          >Password<input
+            type="password"
+            name="password"
+            required
+            minlength="8"
+            placeholder="Minimum 8 characters"
+        /></label>
+        <button type="submit">Create Account</button>
+        <p class="auth-switch">
+          Already registered? <a href="/login">Sign in</a>
+        </p>
+        <p id="auth-message" class="auth-message"></p>
+      </form>
     </main>
+    <!-- Render the shared footer. -->
     <%- include('../partials/footer') %>
+    <!-- Load authentication and shared browser behavior. -->
     <script src="/public/js/auth.js"></script>
     <script src="/public/js/app.js"></script>
-</body>
-
+  </body>
 </html>

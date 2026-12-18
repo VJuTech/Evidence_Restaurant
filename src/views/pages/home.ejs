@@ -1,69 +1,116 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %></title>
-  <link rel="stylesheet" href="/public/css/base.css">
-  <link rel="stylesheet" href="/public/css/home.css">
-  <link rel="stylesheet" href="/public/css/footer.css?v=20261214-footer-grid-fixed">
-</head>
-<body>
-  <main class="landing">
-    <%- include('../partials/header') %>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link rel="stylesheet" href="/public/css/home.css" />
+    <link
+      rel="stylesheet"
+      href="/public/css/footer.css?v=20261214-footer-grid-fixed"
+    />
+  </head>
+  <body>
+    <!-- Render the landing page and shared navigation. -->
+    <main class="landing">
+      <%- include('../partials/header') %>
 
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="discount-pill"><span>🔥</span> Special Discount • Up to 30% OFF</div>
-        <h1>Evidence <strong>Restaurant</strong></h1>
-        <p class="tagline">Great Food. Premium Style.</p>
-        <p class="hero-text">Order delicious meals at discounted prices<br>and shop our exclusive clothing collection.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="/menu"><span>🍴</span> Order Food Now <b>→</b></a>
-          <a class="secondary-button" href="/clothing"><span>♜</span> Shop Clothing <b>→</b></a>
+      <!-- Present the primary restaurant message and actions. -->
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="discount-pill">
+            <span>🔥</span> Special Discount • Up to 30% OFF
+          </div>
+          <h1>Evidence <strong>Restaurant</strong></h1>
+          <p class="tagline">Great Food. Premium Style.</p>
+          <p class="hero-text">
+            Order delicious meals at discounted prices<br />and shop our
+            exclusive clothing collection.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="/menu"
+              ><span>🍴</span> Order Food Now <b>→</b></a
+            >
+            <a class="secondary-button" href="/clothing"
+              ><span>♜</span> Shop Clothing <b>→</b></a
+            >
+          </div>
         </div>
-      </div>
 
-      <div class="hero-dish" role="img" aria-label="Premium restaurant meal">
-        <div class="offer-badge"><span>Up to</span><strong>30%</strong><b>OFF</b><small>★★★</small></div>
-      </div>
-    </section>
-
-    <section class="benefits" aria-label="Service benefits">
-      <article><span class="benefit-icon">🛵</span><p><b>Fast Delivery</b><small>Across the City</small></p></article>
-      <article><span class="benefit-icon">▰</span><p><b>Secure Online</b><small>Payments</small></p></article>
-      <article><span class="benefit-icon">◈</span><p><b>Exclusive Discounts</b><small>for Our Customers</small></p></article>
-      <article><span class="benefit-icon">♬</span><p><b>24/7 Customer</b><small>Support</small></p></article>
-    </section>
-
-    <section class="feature-grid">
-      <article class="feature-card restaurant-card">
-        <div class="feature-content">
-          <span class="feature-icon">♨</span>
-          <div><h2>Our Restaurant</h2><p>Delicious meals, made with love</p></div>
+        <div class="hero-dish" role="img" aria-label="Premium restaurant meal">
+          <div class="offer-badge">
+            <span>Up to</span><strong>30%</strong><b>OFF</b><small>★★★</small>
+          </div>
         </div>
-        <a class="outline-button" href="/menu">Explore Menu <b>→</b></a>
-        <span class="price-tag">From<br><strong>₦1,500</strong></span>
-      </article>
-      <article class="feature-card clothing-card">
-        <div class="feature-content">
-          <span class="feature-icon">♞</span>
-          <div><h2>Our Clothing</h2><p>Stylish wear for every occasion.</p></div>
+      </section>
+
+      <!-- Highlight the core customer benefits. -->
+      <section class="benefits" aria-label="Service benefits">
+        <article>
+          <span class="benefit-icon">🛵</span>
+          <p><b>Fast Delivery</b><small>Across the City</small></p>
+        </article>
+        <article>
+          <span class="benefit-icon">▰</span>
+          <p><b>Secure Online</b><small>Payments</small></p>
+        </article>
+        <article>
+          <span class="benefit-icon">◈</span>
+          <p><b>Exclusive Discounts</b><small>for Our Customers</small></p>
+        </article>
+        <article>
+          <span class="benefit-icon">♬</span>
+          <p><b>24/7 Customer</b><small>Support</small></p>
+        </article>
+      </section>
+
+      <!-- Showcase signature food and clothing collections. -->
+      <section class="feature-grid">
+        <article class="feature-card restaurant-card">
+          <div class="feature-content">
+            <span class="feature-icon">♨</span>
+            <div>
+              <h2>Our Restaurant</h2>
+              <p>Delicious meals, made with love</p>
+            </div>
+          </div>
+          <a class="outline-button" href="/menu">Explore Menu <b>→</b></a>
+          <span class="price-tag">From<br /><strong>₦1,500</strong></span>
+        </article>
+        <article class="feature-card clothing-card">
+          <div class="feature-content">
+            <span class="feature-icon">♞</span>
+            <div>
+              <h2>Our Clothing</h2>
+              <p>Stylish wear for every occasion.</p>
+            </div>
+          </div>
+          <a class="outline-button" href="/clothing"
+            >Shop Collection <b>→</b></a
+          >
+          <span class="price-tag">From<br /><strong>₦5,000</strong></span>
+        </article>
+      </section>
+
+      <!-- Present the welcome promotion. -->
+      <section class="welcome-banner" id="offers">
+        <span class="gift-box">🎁</span>
+        <div class="offer-copy">
+          <h2>Get 20% OFF</h2>
+          <p>on your first order!</p>
         </div>
-        <a class="outline-button" href="/clothing">Shop Collection <b>→</b></a>
-        <span class="price-tag">From<br><strong>₦5,000</strong></span>
-      </article>
-    </section>
+        <div class="code-area">
+          <span>Use Code:</span
+          ><button id="copy-code">WELCOME20 <b>▧</b></button>
+        </div>
+        <a class="shop-button" href="/menu">Start Shopping <b>→</b></a>
+      </section>
 
-    <section class="welcome-banner" id="offers">
-      <span class="gift-box">🎁</span>
-      <div class="offer-copy"><h2>Get 20% OFF</h2><p>on your first order!</p></div>
-      <div class="code-area"><span>Use Code:</span><button id="copy-code">WELCOME20 <b>▧</b></button></div>
-      <a class="shop-button" href="/menu">Start Shopping <b>→</b></a>
-    </section>
-
-    <%- include('../partials/footer') %>
-  </main>
-  <script src="/public/js/app.js"></script>
-</body>
+      <!-- Render the shared footer. -->
+      <%- include('../partials/footer') %>
+    </main>
+    <!-- Load shared browser behavior. -->
+    <script src="/public/js/app.js"></script>
+  </body>
 </html>

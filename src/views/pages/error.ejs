@@ -1,1 +1,21 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %></title><link rel="stylesheet" href="/public/css/base.css"><link rel="stylesheet" href="/public/css/auth.css"></head><body><main class="auth-page"><section class="auth-card"><p class="eyebrow">Error <%= status %></p><h1><%= title %></h1><p><%= message %></p><a class="login-button" href="/">Return home</a></section></main></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link rel="stylesheet" href="/public/css/auth.css" />
+  </head>
+  <body>
+    <!-- Present the server error state. -->
+    <main class="auth-page">
+      <section class="auth-card">
+        <p class="eyebrow">Error <%= status %></p>
+        <h1><%= title %></h1>
+        <p><%= message %></p>
+        <a class="login-button" href="/">Return home</a>
+      </section>
+    </main>
+  </body>
+</html>

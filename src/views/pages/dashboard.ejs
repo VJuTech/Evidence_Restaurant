@@ -1,60 +1,298 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title><%= title %></title>
-  <link rel="stylesheet" href="/public/css/base.css">
-  <link rel="stylesheet" href="/public/css/dashboard.css?v=20261214-sidebar-restored">
-</head>
-<body>
-  <main class="dashboard">
-    <aside class="sidebar">
-      <a class="brand" href="/" title="Return to Evidence Restaurant"><span title="Evidence Restaurant">🍴</span><b>Evidence</b></a>
-      <nav class="admin-nav" aria-label="Administration navigation">
-        <button class="admin-nav-item active" data-tab="overview" title="Dashboard overview">▦ Overview</button>
-        <button class="admin-nav-item" data-tab="products" title="Create and manage products">🍴 Products</button>
-        <button class="admin-nav-item" data-tab="orders" title="Manage customer orders">◆ Orders</button>
-        <button class="admin-nav-item" data-tab="payments" title="Reconcile and refund payments">₦ Payments</button>
-        <button class="admin-nav-item" data-tab="customers" title="Manage registered users">♟ Customers</button>
-        <button class="admin-nav-item" data-tab="inventory" title="Manage stock inventory">▤ Inventory</button>
-        <button class="admin-nav-item" data-tab="promotions" title="Manage discounts and promotions">◈ Promotions</button>
-        <button class="admin-nav-item" data-tab="delivery" title="Manage delivery zones and assignments">🛵 Delivery</button>
-        <button class="admin-nav-item" data-tab="messages" title="Message registered users">✉ Messages</button>
-        <button class="admin-nav-item" data-tab="audit" title="View administrative audit log">◎ Audit Log</button>
-      </nav>
-      <a class="sidebar-public-link" href="/" title="Open public storefront">← View Storefront</a>
-    </aside>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link
+      rel="stylesheet"
+      href="/public/css/dashboard.css?v=20261214-sidebar-restored"
+    />
+  </head>
+  <body>
+    <!-- Render the administration workspace shell. -->
+    <main class="dashboard">
+      <!-- Render the persistent administration navigation. -->
+      <aside class="sidebar">
+        <a class="brand" href="/" title="Return to Evidence Restaurant"
+          ><span title="Evidence Restaurant">🍴</span><b>Evidence</b></a
+        >
+        <nav class="admin-nav" aria-label="Administration navigation">
+          <button
+            class="admin-nav-item active"
+            data-tab="overview"
+            title="Dashboard overview"
+          >
+            ▦ Overview
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="products"
+            title="Create and manage products"
+          >
+            🍴 Products
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="orders"
+            title="Manage customer orders"
+          >
+            ◆ Orders
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="payments"
+            title="Reconcile and refund payments"
+          >
+            ₦ Payments
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="customers"
+            title="Manage registered users"
+          >
+            ♟ Customers
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="inventory"
+            title="Manage stock inventory"
+          >
+            ▤ Inventory
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="promotions"
+            title="Manage discounts and promotions"
+          >
+            ◈ Promotions
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="delivery"
+            title="Manage delivery zones and assignments"
+          >
+            🛵 Delivery
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="messages"
+            title="Message registered users"
+          >
+            ✉ Messages
+          </button>
+          <button
+            class="admin-nav-item"
+            data-tab="audit"
+            title="View administrative audit log"
+          >
+            ◎ Audit Log
+          </button>
+        </nav>
+        <a class="sidebar-public-link" href="/" title="Open public storefront"
+          >← View Storefront</a
+        >
+      </aside>
 
-    <section class="dashboard-main">
-      <header class="dashboard-header"><button class="admin-menu-toggle" type="button" aria-label="Toggle admin sidebar" aria-expanded="false" title="Open admin menu">☰</button><div><p>Evidence Workspace</p><h1>Administration</h1></div><span class="avatar" title="Signed-in account"><%= user?.name || 'Customer' %></span></header>
-      <div id="customer-fallback" class="customer-fallback" hidden></div>
+      <!-- Render dashboard tabs and management panels. -->
+      <section class="dashboard-main">
+        <header class="dashboard-header">
+          <button
+            class="admin-menu-toggle"
+            type="button"
+            aria-label="Toggle admin sidebar"
+            aria-expanded="false"
+            title="Open admin menu"
+          >
+            ☰
+          </button>
+          <div>
+            <p>Evidence Workspace</p>
+            <h1>Administration</h1>
+          </div>
+          <span class="avatar" title="Signed-in account"
+            ><%= user?.name || 'Customer' %></span
+          >
+        </header>
+        <div id="customer-fallback" class="customer-fallback" hidden></div>
 
-      <section id="overview-tab" class="admin-tab active"><section id="metrics" class="metrics"></section><section class="dashboard-grid"><article class="panel"><h2>Recent orders</h2><div id="recent-orders" class="table-container"></div></article><article class="panel"><h2>Low stock</h2><div id="stock"></div></article></section></section>
+        <section id="overview-tab" class="admin-tab active">
+          <section id="metrics" class="metrics"></section>
+          <section class="dashboard-grid">
+            <article class="panel">
+              <h2>Recent orders</h2>
+              <div id="recent-orders" class="table-container"></div>
+            </article>
+            <article class="panel">
+              <h2>Low stock</h2>
+              <div id="stock"></div>
+            </article>
+          </section>
+        </section>
 
-      <section id="products-tab" class="admin-tab"><div class="tab-heading"><div><p>Catalogue</p><h2>Products</h2></div><button id="new-product-button" class="primary-admin-button" title="Publish a new product">＋ Add Product</button></div><div id="product-manager" class="data-grid"></div></section>
+        <!-- Render product management controls. -->
+        <section id="products-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Catalogue</p>
+              <h2>Products</h2>
+            </div>
+            <button
+              id="new-product-button"
+              class="primary-admin-button"
+              title="Publish a new product"
+            >
+              ＋ Add Product
+            </button>
+          </div>
+          <div id="product-manager" class="data-grid"></div>
+        </section>
 
-      <section id="orders-tab" class="admin-tab"><div class="tab-heading"><div><p>Fulfilment</p><h2>Orders</h2></div></div><div id="order-manager" class="table-container"></div></section>
+        <!-- Render order management controls. -->
+        <section id="orders-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Fulfilment</p>
+              <h2>Orders</h2>
+            </div>
+          </div>
+          <div id="order-manager" class="table-container"></div>
+        </section>
 
-      <section id="payments-tab" class="admin-tab"><div class="tab-heading"><div><p>Finance</p><h2>Payments &amp; Transactions</h2></div></div><div id="payment-manager" class="table-container"></div></section>
+        <!-- Render payment reconciliation controls. -->
+        <section id="payments-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Finance</p>
+              <h2>Payments &amp; Transactions</h2>
+            </div>
+          </div>
+          <div id="payment-manager" class="table-container"></div>
+        </section>
 
-      <section id="customers-tab" class="admin-tab"><div class="tab-heading"><div><p>Accounts</p><h2>Customers &amp; Staff</h2></div><button id="new-staff-button" class="primary-admin-button" title="Create a staff account">＋ Add Staff</button></div><div id="customer-manager" class="table-container"></div></section>
+        <!-- Render customer administration controls. -->
+        <section id="customers-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Accounts</p>
+              <h2>Customers &amp; Staff</h2>
+            </div>
+            <button
+              id="new-staff-button"
+              class="primary-admin-button"
+              title="Create a staff account"
+            >
+              ＋ Add Staff
+            </button>
+          </div>
+          <div id="customer-manager" class="table-container"></div>
+        </section>
 
-      <section id="inventory-tab" class="admin-tab"><div class="tab-heading"><div><p>Stock control</p><h2>Inventory</h2></div></div><div id="inventory-manager" class="data-grid"></div></section>
+        <!-- Render inventory controls. -->
+        <section id="inventory-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Stock control</p>
+              <h2>Inventory</h2>
+            </div>
+          </div>
+          <div id="inventory-manager" class="data-grid"></div>
+        </section>
 
-      <section id="promotions-tab" class="admin-tab"><div class="tab-heading"><div><p>Marketing</p><h2>Promotions &amp; Coupons</h2></div><button id="new-promotion-button" class="primary-admin-button" title="Create a promotion">＋ Add Promotion</button></div><div id="promotion-manager" class="data-grid"></div></section>
+        <!-- Render promotion controls. -->
+        <section id="promotions-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Marketing</p>
+              <h2>Promotions &amp; Coupons</h2>
+            </div>
+            <button
+              id="new-promotion-button"
+              class="primary-admin-button"
+              title="Create a promotion"
+            >
+              ＋ Add Promotion
+            </button>
+          </div>
+          <div id="promotion-manager" class="data-grid"></div>
+        </section>
 
-      <section id="delivery-tab" class="admin-tab"><div class="tab-heading"><div><p>Logistics</p><h2>Delivery</h2></div><button id="new-zone-button" class="primary-admin-button" title="Create a delivery zone">＋ Add Zone</button></div><div id="delivery-manager" class="data-grid"></div></section>
+        <!-- Render delivery zone and assignment controls. -->
+        <section id="delivery-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Logistics</p>
+              <h2>Delivery</h2>
+            </div>
+            <button
+              id="new-zone-button"
+              class="primary-admin-button"
+              title="Create a delivery zone"
+            >
+              ＋ Add Zone
+            </button>
+          </div>
+          <div id="delivery-manager" class="data-grid"></div>
+        </section>
 
-      <section id="messages-tab" class="admin-tab"><div class="tab-heading"><div><p>Communication</p><h2>Customer Messages</h2></div><button id="new-message-button" class="primary-admin-button" title="Compose a customer message">＋ Compose Message</button></div><div id="message-manager" class="data-grid"></div></section>
+        <!-- Render customer messaging controls. -->
+        <section id="messages-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Communication</p>
+              <h2>Customer Messages</h2>
+            </div>
+            <button
+              id="new-message-button"
+              class="primary-admin-button"
+              title="Compose a customer message"
+            >
+              ＋ Compose Message
+            </button>
+          </div>
+          <div id="message-manager" class="data-grid"></div>
+        </section>
 
-      <section id="audit-tab" class="admin-tab"><div class="tab-heading"><div><p>Security</p><h2>Audit Log</h2></div></div><div id="audit-manager" class="table-container"></div></section>
-    </section>
-  </main>
-  <%- include('../partials/footer') %>
+        <!-- Render the administrative audit log. -->
+        <section id="audit-tab" class="admin-tab">
+          <div class="tab-heading">
+            <div>
+              <p>Security</p>
+              <h2>Audit Log</h2>
+            </div>
+          </div>
+          <div id="audit-manager" class="table-container"></div>
+        </section>
+      </section>
+    </main>
+    <!-- Render the shared footer. -->
+    <%- include('../partials/footer') %>
 
-  <dialog id="admin-dialog" class="admin-dialog"><form id="admin-form" method="dialog"><div class="dialog-heading"><h2 id="dialog-title">Manage record</h2><button type="button" id="dialog-close" title="Close dialog">×</button></div><div id="dialog-fields"></div><div class="dialog-actions"><button type="button" id="dialog-cancel" title="Cancel changes">Cancel</button><button type="submit" class="primary-admin-button" title="Save changes">Save</button></div></form></dialog>
-  <script src="/public/js/dashboard.js?v=20261214-sidebar-restored"></script>
-  <script src="/public/js/app.js?v=20261214-sidebar-restored"></script>
-</body>
+    <dialog id="admin-dialog" class="admin-dialog">
+      <form id="admin-form" method="dialog">
+        <div class="dialog-heading">
+          <h2 id="dialog-title">Manage record</h2>
+          <button type="button" id="dialog-close" title="Close dialog">
+            ×
+          </button>
+        </div>
+        <div id="dialog-fields"></div>
+        <div class="dialog-actions">
+          <button type="button" id="dialog-cancel" title="Cancel changes">
+            Cancel</button
+          ><button
+            type="submit"
+            class="primary-admin-button"
+            title="Save changes"
+          >
+            Save
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <!-- Load dashboard behavior before shared browser behavior. -->
+    <script src="/public/js/dashboard.js?v=20261214-sidebar-restored"></script>
+    <script src="/public/js/app.js?v=20261214-sidebar-restored"></script>
+  </body>
 </html>
