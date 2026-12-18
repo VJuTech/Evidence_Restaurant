@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/public/css/base.css">
+  <link rel="stylesheet" href="/public/css/product-detail.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+
+  <main class="product-detail-page" data-product-id="<%= productId %>">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+      <a href="/" title="Evidence Restaurant home">Home</a>
+      <span aria-hidden="true">/</span>
+      <a id="back-to-catalog" href="/menu" title="Return to catalogue">Catalogue</a>
+    </nav>
+
+    <section id="product-detail-content" class="product-detail-content" aria-live="polite">
+      <p class="loading-detail">Loading product details...</p>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+  <script src="/public/js/product-detail.js"></script>
+  <script src="/public/js/app.js"></script>
+</body>
+</html>

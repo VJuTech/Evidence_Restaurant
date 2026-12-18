@@ -1,0 +1,425 @@
+@import url('/public/css/footer.css?v=20261214-footer-grid-fixed');
+
+/* ==================================================
+   1. BASE RESET AND GLOBAL TOKENS
+   ================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #ffc847;
+  --gold-bright: #ffd447;
+  --wine: #8d1f18;
+  --ink: #171718;
+  --cream: #fff8e8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0d0a08;
+  color: #fff;
+  cursor: default;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==================================================
+   2. GLOBAL HEADER AND MEGA MENU
+   ================================================== */
+
+body .site-header {
+  height: 82px;
+  display: grid;
+  grid-template-columns: minmax(210px, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 4.5%;
+  background: rgba(13, 10, 20, .82);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+body .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 210px;
+}
+
+body .brand-mark {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  font-size: 27px;
+}
+
+body .brand-name {
+  font-size: 22px;
+  line-height: .9;
+  font-weight: 900;
+  color: #fff5c9;
+}
+
+body .primary-nav {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 12px;
+  background: rgba(20, 16, 18, .70);
+}
+
+body .nav-link {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 8px;
+  color: #f8eee2;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body .nav-link.active {
+  background: linear-gradient(#3a3331, #201a1a);
+  border: 1px solid #d1a75c;
+}
+
+body .header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+body .icon-button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 27px;
+}
+
+body .cart-button b {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  right: -9px;
+  top: -12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c92d34;
+  font-size: 12px;
+}
+
+body .login-button {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--gold);
+  color: #17120a;
+  font-weight: 800;
+}
+
+.primary-nav {
+  overflow: visible !important;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item > .nav-link {
+  display: flex;
+}
+
+.mega-menu {
+  position: absolute;
+  z-index: 100;
+  left: 50%;
+  top: calc(100% + 18px);
+  width: 220px;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid rgba(255, 200, 71, .28);
+  border-radius: 12px;
+  background: rgba(24, 16, 18, .98);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+}
+
+.nav-item:first-child .mega-menu {
+  left: 0;
+  transform: translate(0, 12px);
+}
+
+.nav-item:hover .mega-menu,
+.nav-item:focus-within .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.nav-item:first-child:hover .mega-menu,
+.nav-item:first-child:focus-within .mega-menu {
+  transform: translate(0, 0);
+}
+
+.mega-menu a {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.mega-menu a:hover {
+  background: rgba(255, 200, 71, .10);
+}
+
+.mega-menu b {
+  color: #ffd447;
+  font-size: 13px;
+}
+
+.mega-menu small {
+  color: #bbb1a7;
+  line-height: 1.3;
+}
+
+/* ==================================================
+   3. CURSOR EFFECT
+   ================================================== */
+
+.cursor-glow {
+  position: fixed;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(128, 18, 27, .28) 0%, rgba(128, 18, 27, .12) 42%, rgba(128, 18, 27, 0) 72%);
+  transform: translate(-50%, -50%);
+  transition: width .18s ease, height .18s ease, background .18s ease;
+}
+
+.cursor-glow.active {
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle, rgba(128, 18, 27, .38) 0%, rgba(128, 18, 27, .14) 45%, rgba(128, 18, 27, 0) 74%);
+}
+
+/* ==================================================
+   4. SHARED ANIMATION SYSTEM
+   ================================================== */
+
+@keyframes evidenceRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes evidenceFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.hero-copy {
+  animation: evidenceRise .75s ease-out both;
+}
+
+.hero-dish {
+  animation: evidenceFloat 5s ease-in-out .8s infinite;
+}
+
+.feature-card,
+.benefits article,
+.welcome-banner {
+  animation: evidenceRise .8s ease-out both;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: .12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ==================================================
+   5. MOBILE HAMBURGER NAVIGATION
+   ================================================== */
+
+.hamburger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid rgba(255, 200, 71, .45);
+  border-radius: 10px;
+  background: rgba(16, 12, 12, .72);
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ffc847;
+  transition: .25s ease;
+}
+
+.hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+  body .hamburger {
+    display: flex;
+  }
+
+  body .primary-nav {
+    position: absolute !important;
+    z-index: 150;
+    left: 4%;
+    right: 4%;
+    top: 82px;
+    height: auto !important;
+    display: none !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    border-radius: 12px;
+    background: rgba(21, 16, 18, .98) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .48);
+  }
+
+  .primary-nav.is-open {
+    display: flex !important;
+  }
+
+  .nav-item {
+    width: 100%;
+  }
+
+  .nav-item > .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .mega-menu {
+    position: static !important;
+    width: 100%;
+    display: none !important;
+    margin: 4px 0 8px;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    box-shadow: none;
+  }
+
+  .nav-item:hover .mega-menu,
+  .nav-item:focus-within .mega-menu,
+  .nav-item.is-open .mega-menu {
+    display: grid !important;
+    transform: none !important;
+  }
+
+  body .header-actions {
+    margin-left: auto;
+  }
+
+  body .header-actions .icon-button {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  body .site-header {
+    height: 70px !important;
+  }
+
+  .primary-nav {
+    top: 70px;
+  }
+
+  .header-actions .login-button {
+    height: 40px !important;
+    padding: 0 12px !important;
+    font-size: 12px;
+  }
+
+  body .brand-name {
+    font-size: 17px !important;
+  }
+
+  body .brand-mark {
+    width: 46px !important;
+    height: 46px !important;
+  }
+}

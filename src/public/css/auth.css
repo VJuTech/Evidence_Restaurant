@@ -1,0 +1,100 @@
+/* ==========================================================
+   AUTHENTICATION PAGE
+   Login and registration layouts
+   ========================================================== */
+
+/* Authentication Styles — Login and Registration */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(12, 8, 6, .82), rgba(12, 8, 6, .94)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85') center / cover;
+}
+
+.auth-brand {
+  position: absolute;
+  top: 24px;
+  left: 4%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-brand span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffc847;
+  border-radius: 50%;
+}
+
+.auth-card {
+  width: min(420px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  background: rgba(24, 18, 15, .96);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+
+.eyebrow {
+  margin: 0;
+  color: #ffc847;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.auth-card h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #ddd2c5;
+}
+
+.auth-card input {
+  height: 48px;
+  border: 1px solid #51483e;
+  border-radius: 8px;
+  background: #100d0b;
+  color: #fff;
+  padding: 0 12px;
+}
+
+.auth-card button {
+  height: 50px;
+  border: 0;
+  border-radius: 25px;
+  background: #ffc847;
+  color: #17120a;
+  font-weight: 900;
+}
+
+.auth-switch {
+  margin: 4px 0;
+  text-align: center;
+  color: #bfb5aa;
+}
+
+.auth-switch a {
+  color: #ffc847;
+  font-weight: 900;
+}
+
+.auth-message {
+  margin: 0;
+  color: #ffb6b6;
+  text-align: center;
+}

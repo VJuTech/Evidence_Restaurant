@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/public/css/base.css">
+    <link rel="stylesheet" href="/public/css/info-pages.css">
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+    <main class="info-page">
+        <section class="info-hero">
+            <p>Contact Us</p>
+            <h1>How can we help?</h1>
+            <span>Our Evidence team is available for orders, delivery support and general enquiries.</span>
+        </section>
+        <section class="contact-grid">
+            <article>
+                <span title="Phone">☎</span>
+                <h2>Call</h2>
+                <a href="tel:+2348000000000" title="Call Evidence Restaurant">+234 800 000 0000</a>
+            </article>
+            <article>
+                <span title="Email">✉</span>
+                <h2>Email</h2>
+                <a href="mailto:hello@evidencerestaurant.com" title="Email Evidence Restaurant">hello@evidencerestaurant.com
+                </a>
+            </article>
+            <article>
+                <span title="Location">⌖</span>
+                <h2>Visit</h2>
+                <p>Lagos, Nigeria</p>
+            </article>
+        </section>
+        <form class="contact-form" id="contact-form">
+            <h2>Send a message</h2>
+            <label>Name<input name="name" required></label>
+            <label>Email<input type="email" name="email" required></label>
+            <label>Message<textarea name="message" required></textarea></label>
+            <button type="submit">Send Message</button>
+        </form>
+    </main>
+    <%- include('../partials/footer') %>
+    <script src="/public/js/contact.js"></script>
+    <script src="/public/js/app.js"></script>
+</body>
+
+</html>

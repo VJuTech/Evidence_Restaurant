@@ -1,0 +1,451 @@
+/* ==========================================================
+   LANDING PAGE
+   Header, hero, benefits, offers and home sections
+   ========================================================== */
+
+/* Landing Page Styles — Evidence Restaurant */
+body {
+  background: #160f0a;
+}
+
+.landing {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(13,8,5,.96) 0%, rgba(25,12,6,.82) 42%, rgba(17,8,3,.44) 100%),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85') center / cover fixed;
+}
+
+.site-header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 4.5%;
+  background: rgba(13,10,20,.82);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 235px;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  font-size: 27px;
+  background: rgba(0,0,0,.45);
+}
+
+.brand-name {
+  font-size: 24px;
+  line-height: .9;
+  font-weight: 900;
+  color: #fff5c9;
+}
+
+.primary-nav {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: auto;
+  padding: 6px 8px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  background: rgba(20,16,18,.7);
+}
+
+.nav-link {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 8px;
+  color: #f8eee2;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-link span {
+  color: #fff;
+}
+
+.nav-link.active {
+  background: linear-gradient(#3a3331, #201a1a);
+  border: 1px solid #d1a75c;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon-button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 27px;
+}
+
+.cart-button b {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  right: -9px;
+  top: -12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c92d34;
+  font-size: 12px;
+}
+
+.login-button {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: var(--gold);
+  color: #17120a;
+  font-weight: 800;
+}
+
+.hero {
+  height: 310px;
+  display: flex;
+  position: relative;
+  padding: 40px 4.5% 18px;
+}
+
+.hero-copy {
+  width: 48%;
+  z-index: 2;
+}
+
+.discount-pill {
+  width: fit-content;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #8c6b27;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(87,21,15,.95), rgba(99,49,10,.85));
+  color: #fff8e2;
+  font-size: 14px;
+}
+
+.hero h1 {
+  margin: 12px 0 0;
+  font-size: clamp(42px, 4.3vw, 68px);
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+.hero h1 strong {
+  color: var(--gold);
+}
+
+.tagline {
+  margin: 6px 0 12px;
+  font-size: 27px;
+  line-height: 1;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.hero-text {
+  margin: 10px 0 18px;
+  color: #e7ddcf;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.primary-button,
+.secondary-button {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  border-radius: 28px;
+  font-weight: 900;
+}
+
+.primary-button {
+  background: var(--gold);
+  color: #17120a;
+}
+
+.secondary-button {
+  border: 2px solid rgba(255,255,255,.55);
+  background: rgba(16,12,10,.18);
+}
+
+.hero-dish {
+  position: absolute;
+  right: 5%;
+  top: 5px;
+  width: 54%;
+  height: 300px;
+  background: url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=90') center / cover no-repeat;
+  border-radius: 50%;
+  filter: drop-shadow(0 24px 24px rgba(0,0,0,.65));
+  clip-path: ellipse(48% 48% at 53% 50%);
+}
+
+.offer-badge {
+  position: absolute;
+  right: 2%;
+  top: 18%;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(4deg);
+  border: 4px solid #eabf45;
+  outline: 2px dashed #eabf45;
+  outline-offset: -12px;
+  border-radius: 50%;
+  background: rgba(64,42,13,.92);
+}
+
+.offer-badge span {
+  font-size: 13px;
+}
+
+.offer-badge strong {
+  font-size: 38px;
+  line-height: .9;
+}
+
+.offer-badge b {
+  font-size: 16px;
+}
+
+.offer-badge small {
+  color: #ffc846;
+}
+
+.benefits {
+  height: 74px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  margin: 0 3.2%;
+  border: 1px solid rgba(255,255,255,.36);
+  border-radius: 18px;
+  background: rgba(28,20,16,.82);
+}
+
+.benefits article {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-right: 1px solid rgba(255,255,255,.35);
+}
+
+.benefits article:last-child {
+  border: 0;
+}
+
+.benefit-icon {
+  color: var(--gold);
+  font-size: 31px;
+}
+
+.benefits p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.benefits small {
+  color: #c9c2ba;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 16px 3.2%;
+}
+
+.feature-card {
+  height: 146px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(24,17,12,.78);
+}
+
+.feature-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18,12,8,.96) 0%, rgba(18,12,8,.35) 58%, rgba(18,12,8,.08));
+}
+
+.restaurant-card {
+  background:
+    linear-gradient(90deg, rgba(30,17,10,.96), rgba(30,17,10,.1)),
+    url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85') 75% center / cover;
+}
+
+.clothing-card {
+  background:
+    linear-gradient(90deg, rgba(30,17,10,.96), rgba(30,17,10,.1)),
+    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=85') 75% center / cover;
+}
+
+.feature-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-left: 25px;
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #806526;
+  border-radius: 50%;
+  background: #17131a;
+  color: var(--gold);
+  font-size: 28px;
+}
+
+.feature-content h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.feature-content p {
+  margin: 5px 0 0;
+  color: #ddd2c5;
+  font-size: 14px;
+}
+
+.welcome-banner {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  margin: 0 3.2%;
+  border-radius: 17px;
+  background: linear-gradient(90deg, #ffe77c 0%, #bc7d28 48%, #eec54b 100%);
+  color: #17120a;
+  box-shadow: 0 12px 28px rgba(0,0,0,.25);
+}
+
+.shop-button {
+  margin-left: auto;
+  margin-right: 25px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 30px;
+  border-radius: 24px;
+  background: var(--gold);
+  font-weight: 900;
+}
+
+@media (max-width: 1100px) {
+  .primary-nav {
+    display: none;
+  }
+
+  .hero-copy {
+    width: 58%;
+  }
+
+  .hero-dish {
+    width: 48%;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    height: 70px;
+    padding: 8px 4%;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero {
+    height: 360px;
+    padding: 30px 5%;
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+
+  .hero-dish {
+    width: 70%;
+    height: 210px;
+    right: -25%;
+    bottom: -10px;
+    top: auto;
+    opacity: .65;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .tagline {
+    font-size: 22px;
+  }
+
+  .benefits {
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

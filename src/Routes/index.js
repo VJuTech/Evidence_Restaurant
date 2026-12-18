@@ -1,0 +1,10 @@
+// Centralized exports for all Express route modules.
+export { default as authRoutes } from '../modules/auth/auth.routes.js';
+export { default as productRoutes } from '../modules/products/products.routes.js';
+export { default as cartRoutes } from '../modules/cart/cart.routes.js';
+export { default as checkoutRoutes } from '../modules/checkout/checkout.routes.js';
+export { default as orderRoutes } from '../modules/orders/orders.routes.js';
+export { default as paymentRoutes } from '../modules/payments/payments.routes.js';
+export { default as deliveryRoutes } from '../modules/delivery/delivery.routes.js';
+export { default as adminRoutes } from '../modules/admin/admin.routes.js';
+export { default as notificationRoutes } from '../modules/notifications/notifications.routes.js';

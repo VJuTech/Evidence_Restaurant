@@ -1,0 +1,22 @@
+// Load and render the current server-side cart.
+async function loadCart() {
+  const response = await fetch('/api/v1/cart');
+  if (response.status === 401) return location.assign('/login');
+  const payload = await response.json();
+  const cart = payload.data;
+  document.getElementById('cart-items').innerHTML = cart.items.length ? cart.items.map((item) => `
+    <article class="cart-item">
+      <img src="${item.product.image}" alt="${item.product.name}">
+      <div><h2>${item.product.name}</h2><p>₦${item.unitPrice.toLocaleString()}</p><div class="cart-item-controls"><input data-cart-id="${item.id}" type="number" min="1" value="${item.quantity}"></div></div>
+      <strong>₦${item.lineTotal.toLocaleString()}</strong>
+    </article>`).join('') : '<p>Your cart is empty.</p>';
+  document.getElementById('cart-summary').innerHTML = `<h2>Order summary</h2><div class="summary-row"><span>Subtotal</span><b>₦${cart.subtotal.toLocaleString()}</b></div><div class="summary-row"><span>Discount</span><b>-₦${cart.discount.toLocaleString()}</b></div><div class="summary-row"><span>Delivery</span><b>₦${cart.deliveryFee.toLocaleString()}</b></div><div class="summary-row summary-total"><span>Total</span><b>₦${cart.payable.toLocaleString()}</b></div><button onclick="location.assign('/checkout')">Proceed to Checkout</button>`;
+}
+
+document.getElementById('cart-items')?.addEventListener('change', async (event) => {
+  const input = event.target.closest('input[data-cart-id]');
+  if (!input) return;
+  await fetch(`/api/v1/cart/items/${input.dataset.cartId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ quantity: input.value }) });
+  loadCart();
+});
+loadCart();
