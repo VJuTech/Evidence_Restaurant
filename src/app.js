@@ -110,14 +110,16 @@ export function createApp() {
       user: req.user,
     }),
   );
-  app.get("/products/:id", (req, res) =>
+  app.get("/products/:id", (req, res) => {
+    const product = store.products.find((item) => item.id === req.params.id);
     res.render("pages/product-detail", {
       title: "Product Details",
       page: "product-detail",
       productId: req.params.id,
+      activeNav: product?.type === "clothing" ? "clothing" : "menu",
       user: req.user,
-    }),
-  );
+    });
+  });
   app.get("/dashboard", authenticate, (req, res) => {
     res.set(
       "Cache-Control",

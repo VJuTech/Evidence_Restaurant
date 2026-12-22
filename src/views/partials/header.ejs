@@ -1,4 +1,6 @@
 <header class="site-header">
+  <!-- Determine the server-rendered current navigation section. -->
+  <% const currentNavSection = typeof activeNav === "string" ? activeNav : page; %>
   <!-- Render the brand link and responsive menu toggle. -->
   <a
     class="brand"
@@ -6,7 +8,11 @@
     aria-label="Evidence Restaurant home"
     title="Evidence Restaurant home"
   >
-    <span class="brand-mark" title="Evidence Restaurant logo">🍴</span>
+    <span class="brand-mark" title="Evidence Restaurant logo"
+      ><img
+        src="/public/images/evidence-logo.webp"
+        alt="Evidence Restaurant"
+    /></span>
     <span class="brand-name">Evidence<br />Restaurant</span>
   </a>
   <button
@@ -19,9 +25,19 @@
     <span></span><span></span><span></span>
   </button>
   <!-- Render primary navigation and mega menus. -->
-  <nav class="primary-nav" aria-label="Primary navigation">
+  <nav
+    class="primary-nav"
+    aria-label="Primary navigation"
+    data-current-nav-section="<%= currentNavSection %>"
+  >
     <div class="nav-item">
-      <a class="nav-link active" href="/" title="Go to the home page">
+      <a
+        class="nav-link<%= currentNavSection === 'home' ? ' active' : '' %>"
+        href="/"
+        title="Go to the home page"
+        data-nav-section="home"
+        <%- currentNavSection === 'home' ? 'aria-current="page"' : '' %>
+      >
         <span title="Home">⌂</span> Home
       </a>
       <div class="mega-menu">
@@ -37,7 +53,13 @@
       </div>
     </div>
     <div class="nav-item">
-      <a class="nav-link" href="/menu" title="Browse the food menu">
+      <a
+        class="nav-link<%= currentNavSection === 'menu' ? ' active' : '' %>"
+        href="/menu"
+        title="Browse the food menu"
+        data-nav-section="menu"
+        <%- currentNavSection === 'menu' ? 'aria-current="page"' : '' %>
+      >
         <span title="Food menu">▦</span> Menu
       </a>
       <div class="mega-menu">
@@ -53,7 +75,13 @@
       </div>
     </div>
     <div class="nav-item">
-      <a class="nav-link" href="/clothing" title="Shop clothing">
+      <a
+        class="nav-link<%= currentNavSection === 'clothing' ? ' active' : '' %>"
+        href="/clothing"
+        title="Shop clothing"
+        data-nav-section="clothing"
+        <%- currentNavSection === 'clothing' ? 'aria-current="page"' : '' %>
+      >
         <span title="Clothing">♜</span> Clothing
       </a>
       <div class="mega-menu">
@@ -70,7 +98,13 @@
       </div>
     </div>
     <div class="nav-item">
-      <a class="nav-link" href="/#offers" title="View special offers">
+      <a
+        class="nav-link<%= currentNavSection === 'offers' ? ' active' : '' %>"
+        href="/#offers"
+        title="View special offers"
+        data-nav-section="offers"
+        <%- currentNavSection === 'offers' ? 'aria-current="page"' : '' %>
+      >
         <span title="Offers">◈</span> Offers
       </a>
       <div class="mega-menu">
@@ -86,7 +120,13 @@
       </div>
     </div>
     <div class="nav-item">
-      <a class="nav-link" href="/about" title="Learn about Evidence Restaurant">
+      <a
+        class="nav-link<%= currentNavSection === 'about' ? ' active' : '' %>"
+        href="/about"
+        title="Learn about Evidence Restaurant"
+        data-nav-section="about"
+        <%- currentNavSection === 'about' ? 'aria-current="page"' : '' %>
+      >
         <span title="About">♟</span> About
       </a>
       <div class="mega-menu">
@@ -102,7 +142,13 @@
       </div>
     </div>
     <div class="nav-item">
-      <a class="nav-link" href="/contact" title="Contact Evidence Restaurant">
+      <a
+        class="nav-link<%= currentNavSection === 'contact' ? ' active' : '' %>"
+        href="/contact"
+        title="Contact Evidence Restaurant"
+        data-nav-section="contact"
+        <%- currentNavSection === 'contact' ? 'aria-current="page"' : '' %>
+      >
         <span title="Contact">✉</span> Contact
       </a>
       <div class="mega-menu">
@@ -123,10 +169,12 @@
   <!-- Render header actions and the live cart badge. -->
   <div class="header-actions">
     <button
-      class="icon-button"
+      class="icon-button search-button"
       type="button"
       aria-label="Search"
       title="Search products"
+      aria-haspopup="dialog"
+      aria-controls="header-search-dialog"
     >
       ⌕
     </button>
@@ -142,3 +190,38 @@
     >
   </div>
 </header>
+
+<!-- Provide a responsive, accessible product search dialog. -->
+<dialog id="header-search-dialog" class="search-dialog">
+  <div class="search-dialog__header">
+    <div>
+      <p>Find something delicious or stylish</p>
+      <h2>Search Evidence</h2>
+    </div>
+    <button
+      class="search-dialog__close"
+      type="button"
+      aria-label="Close search"
+      title="Close search"
+    >
+      ×
+    </button>
+  </div>
+  <form id="header-search-form" class="search-dialog__form" role="search">
+    <label for="header-search-input">Search food and clothing</label>
+    <div>
+      <input
+        id="header-search-input"
+        name="search"
+        type="search"
+        placeholder="Try “jollof” or “tee”"
+        autocomplete="off"
+      />
+      <button type="submit">Search</button>
+    </div>
+  </form>
+  <p id="header-search-status" class="search-dialog__status" aria-live="polite">
+    Type a name or description to search the complete collection.
+  </p>
+  <div id="header-search-results" class="search-dialog__results"></div>
+</dialog>

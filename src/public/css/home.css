@@ -11,9 +11,52 @@ body {
 .landing {
   min-height: 100vh;
   overflow: hidden;
-  background:
-    linear-gradient(90deg, rgba(13,8,5,.96) 0%, rgba(25,12,6,.82) 42%, rgba(17,8,3,.44) 100%),
-    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85') center / cover fixed;
+  position: relative;
+  background: #160f0a;
+}
+
+/* Keep the decorative slideshow behind every landing-page section. */
+.landing-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Add a consistent readable overlay across every background image. */
+.landing-slideshow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13,8,5,.96) 0%, rgba(25,12,6,.82) 42%, rgba(17,8,3,.44) 100%);
+}
+
+/* Crossfade each local image without changing the page layout. */
+.landing-slideshow__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+  will-change: opacity;
+}
+
+.landing-slideshow__image.is-active {
+  opacity: 1;
+}
+
+/* Keep page content above the decorative background layer. */
+.landing > :not(.landing-slideshow) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep the header and its mega menus above hero content. */
+.landing > .site-header {
+  z-index: 50;
 }
 
 .site-header {
@@ -207,7 +250,7 @@ body {
   top: 5px;
   width: 54%;
   height: 300px;
-  background: url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=90') center / cover no-repeat;
+  background: url('/public/images/hero-dish.webp') center / cover no-repeat;
   border-radius: 50%;
   filter: drop-shadow(0 24px 24px rgba(0,0,0,.65));
   clip-path: ellipse(48% 48% at 53% 50%);
@@ -310,19 +353,46 @@ body {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(90deg, rgba(18,12,8,.96) 0%, rgba(18,12,8,.35) 58%, rgba(18,12,8,.08));
+}
+
+/* Host the dynamic product images behind the feature-card content. */
+.feature-card-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Crossfade preloaded product images without shifting card layout. */
+.feature-card-slideshow__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% center;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+  will-change: opacity;
+}
+
+.feature-card-slideshow__image.is-active {
+  opacity: 1;
 }
 
 .restaurant-card {
   background:
     linear-gradient(90deg, rgba(30,17,10,.96), rgba(30,17,10,.1)),
-    url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85') 75% center / cover;
+    url('/public/images/hero-dish.webp') 75% center / cover;
 }
 
 .clothing-card {
   background:
     linear-gradient(90deg, rgba(30,17,10,.96), rgba(30,17,10,.1)),
-    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=85') 75% center / cover;
+    url('/public/images/clothing-store.webp') 75% center / cover;
 }
 
 .feature-content {
@@ -447,5 +517,16 @@ body {
 
   .feature-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Disable slideshow transitions for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .landing-slideshow__image {
+    transition: none;
+  }
+
+  .feature-card-slideshow__image {
+    transition: none;
   }
 }

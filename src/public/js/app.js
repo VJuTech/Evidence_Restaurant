@@ -15,6 +15,233 @@ document.addEventListener("pointerout", (event) => {
     cursorGlow.classList.remove("active");
 });
 
+// Crossfade the landing-page background images at a calm, readable interval.
+const landingSlideshow = document.querySelector(".landing-slideshow");
+if (landingSlideshow) {
+  const slides = Array.from(
+    landingSlideshow.querySelectorAll(".landing-slideshow__image"),
+  );
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (slides.length > 1 && !prefersReducedMotion) {
+    let activeIndex = 0;
+    window.setInterval(() => {
+      const nextIndex = (activeIndex + 1) % slides.length;
+      slides[activeIndex].classList.remove("is-active");
+      slides[nextIndex].classList.add("is-active");
+      activeIndex = nextIndex;
+    }, 6000);
+  }
+}
+
+// Synchronize navigation way-finding when the home-page offers hash changes.
+function updateHashWayfinding() {
+  const primaryNav = document.querySelector(".primary-nav");
+  const navLinks = document.querySelectorAll(
+    ".primary-nav .nav-link[data-nav-section]",
+  );
+  if (!primaryNav || !navLinks.length) return;
+
+  const hashSection =
+    location.pathname === "/" && location.hash === "#offers"
+      ? "offers"
+      : null;
+  const activeSection =
+    hashSection || primaryNav.dataset.currentNavSection || "home";
+
+  navLinks.forEach((link) => {
+    const isActive = link.dataset.navSection === activeSection;
+    link.classList.toggle("active", isActive);
+    if (isActive) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+updateHashWayfinding();
+window.addEventListener("hashchange", updateHashWayfinding);
+
+// Open the header search dialog and return focus to its trigger when closed.
+const searchTrigger = document.querySelector(".search-button");
+const searchDialog = document.getElementById("header-search-dialog");
+const searchClose = searchDialog?.querySelector(".search-dialog__close");
+const searchForm = document.getElementById("header-search-form");
+const searchInput = document.getElementById("header-search-input");
+const searchStatus = document.getElementById("header-search-status");
+const searchResults = document.getElementById("header-search-results");
+
+if (searchTrigger && searchDialog && searchClose && searchForm && searchInput) {
+  searchTrigger.addEventListener("click", () => {
+    searchDialog.showModal();
+    searchInput.focus();
+  });
+
+  searchClose.addEventListener("click", () => searchDialog.close());
+  searchDialog.addEventListener("close", () => searchTrigger.focus());
+  searchDialog.addEventListener("click", (event) => {
+    if (event.target === searchDialog) searchDialog.close();
+  });
+
+  // Render a product as a safe, keyboard-accessible search result.
+  const renderSearchResult = (product) => {
+    const link = document.createElement("a");
+    link.className = "search-result";
+    link.href = `/products/${product.id}`;
+    link.title = `View ${product.name}`;
+
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = "";
+    image.decoding = "async";
+
+    const details = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = product.name;
+    const description = document.createElement("span");
+    description.textContent = product.description;
+    details.append(name, description);
+
+    const price = document.createElement("b");
+    price.textContent = `₦${Number(
+      product.discountPrice || product.price,
+    ).toLocaleString()}`;
+
+    link.append(image, details, price);
+    return link;
+  };
+
+  // Query the complete active collection and render matching products.
+  const runHeaderSearch = async (query) => {
+    const normalizedQuery = query.trim();
+    if (!normalizedQuery) {
+      searchStatus.textContent =
+        "Type a name or description to search the complete collection.";
+      searchResults.replaceChildren();
+      return;
+    }
+
+    searchStatus.textContent = "Searching...";
+    searchResults.replaceChildren();
+    try {
+      const response = await fetch(
+        `/api/v1/products?search=${encodeURIComponent(normalizedQuery)}`,
+      );
+      const payload = await response.json();
+      if (!response.ok)
+        throw new Error(payload.message || "Unable to search products");
+
+      const matches = payload.data || [];
+      searchStatus.textContent = `${matches.length} ${
+        matches.length === 1 ? "result" : "results"
+      } found`;
+      matches.forEach((product) =>
+        searchResults.appendChild(renderSearchResult(product)),
+      );
+    } catch (error) {
+      searchStatus.textContent = "Search is temporarily unavailable.";
+      console.error("Unable to complete header search:", error);
+    }
+  };
+
+  let searchTimer;
+  searchInput.addEventListener("input", () => {
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(
+      () => runHeaderSearch(searchInput.value),
+      350,
+    );
+  });
+  searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    window.clearTimeout(searchTimer);
+    runHeaderSearch(searchInput.value);
+  });
+}
+
+// Shuffle a product image list so each card uses a random, non-repeating deck.
+function createRandomDeck(images) {
+  const deck = [...images];
+  for (let index = deck.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [deck[index], deck[randomIndex]] = [deck[randomIndex], deck[index]];
+  }
+  return deck;
+}
+
+// Preload an image before it is added to the visible crossfade.
+function preloadImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(url);
+    image.onerror = () => reject(new Error(`Unable to load image: ${url}`));
+    image.src = url;
+  });
+}
+
+// Load and crossfade a randomized set of complete-menu product images.
+async function initializeFeatureSlideshow(container) {
+  try {
+    const response = await fetch(container.dataset.featureSlideshow);
+    const payload = await response.json();
+    if (!response.ok)
+      throw new Error(payload.message || "Unable to retrieve feature images");
+
+    const images = payload.data
+      .map((product) => product.image)
+      .filter((image) => typeof image === "string" && image.length);
+    if (!images.length) throw new Error("No feature images are available");
+
+    const loadedImages = await Promise.allSettled(images.map(preloadImage));
+    const availableImages = loadedImages
+      .filter((result) => result.status === "fulfilled")
+      .map((result) => result.value);
+    loadedImages.forEach((result) => {
+      if (result.status === "rejected")
+        console.error(result.reason.message);
+    });
+    if (!availableImages.length)
+      throw new Error("No feature images could be loaded");
+
+    const slides = availableImages.map((url) => {
+      const image = document.createElement("img");
+      image.className = "feature-card-slideshow__image";
+      image.src = url;
+      image.alt = "";
+      image.decoding = "async";
+      container.appendChild(image);
+      return image;
+    });
+
+    if (slides.length < 2) return;
+    let deck = createRandomDeck(availableImages);
+    let previousImage = deck.shift();
+    let activeIndex = availableImages.indexOf(previousImage);
+    slides[activeIndex].classList.add("is-active");
+
+    window.setInterval(() => {
+      if (!deck.length) {
+        deck = createRandomDeck(availableImages);
+        if (deck[0] === previousImage) deck.push(deck.shift());
+      }
+
+      const nextImage = deck.shift();
+      const nextIndex = availableImages.indexOf(nextImage);
+      slides[activeIndex].classList.remove("is-active");
+      slides[nextIndex].classList.add("is-active");
+      activeIndex = nextIndex;
+      previousImage = nextImage;
+    }, 5500);
+  } catch (error) {
+    console.error("Unable to initialize feature slideshow:", error);
+  }
+}
+
+// Start independent randomized slideshows for food and clothing cards.
+document
+  .querySelectorAll("[data-feature-slideshow]")
+  .forEach(initializeFeatureSlideshow);
+
 // Apply descriptive native titles to icon-only controls that lack one.
 document
   .querySelectorAll("[aria-label]:not([title]), [aria-current]:not([title])")

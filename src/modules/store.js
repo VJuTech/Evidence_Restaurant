@@ -47,8 +47,7 @@ export function seedStore() {
       description: "Flame-grilled chicken with signature party jollof rice.",
       price: "5000",
       discountPrice: "4000",
-      image:
-        "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=900&q=85",
+      image: "/public/images/jollof-chicken.webp",
       active: true,
       available: true,
       stock: 30,
@@ -63,8 +62,7 @@ export function seedStore() {
         "Premium smoky jollof served with plantain and spicy turkey.",
       price: "6500",
       discountPrice: "5200",
-      image:
-        "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+      image: "/public/images/smoked-jollof.webp",
       active: true,
       available: true,
       stock: 18,
@@ -78,8 +76,7 @@ export function seedStore() {
       description: "Fried rice, succulent chicken, salad and house sauce.",
       price: "4500",
       discountPrice: "3800",
-      image:
-        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=85",
+      image: "/public/images/fried-rice.webp",
       active: true,
       available: true,
       stock: 25,
@@ -93,8 +90,7 @@ export function seedStore() {
       description: "Premium heavyweight cotton branded T-shirt.",
       price: "8000",
       discountPrice: "6500",
-      image:
-        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+      image: "/public/images/signature-tee.webp",
       active: true,
       available: true,
       stock: 40,
@@ -110,8 +106,7 @@ export function seedStore() {
       description: "Smart casual polo for every occasion.",
       price: "12000",
       discountPrice: null,
-      image:
-        "https://images.unsplash.com/photo-1625910513413-5fc45a09c0c5?auto=format&fit=crop&w=900&q=85",
+      image: "/public/images/classic-polo.webp",
       active: true,
       available: true,
       stock: 22,
@@ -127,8 +122,7 @@ export function seedStore() {
       description: "Elegant modern outfit set with a tailored finish.",
       price: "25000",
       discountPrice: "20000",
-      image:
-        "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85",
+      image: "/public/images/executive-wear.webp",
       active: true,
       available: true,
       stock: 12,
