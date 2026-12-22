@@ -1,0 +1,32 @@
+<%
+  const metadataBaseUrl =
+    typeof appUrl === "string"
+      ? appUrl.replace(/\/+$/, "")
+      : "http://localhost:3000";
+  const metadataPath =
+    typeof currentPath === "string" ? currentPath : "/";
+  const metadataTitle =
+    typeof title === "string" && title.length
+      ? title
+      : "Evidence Restaurant";
+  const metadataOgTitle = metadataTitle.includes("Evidence Restaurant")
+    ? metadataTitle
+    : `${metadataTitle} | Evidence Restaurant`;
+  const metadataLogoUrl = `${metadataBaseUrl}/public/images/evidence-logo.webp`;
+  const metadataPageUrl = `${metadataBaseUrl}${metadataPath}`;
+%>
+<!-- Provide the company favicon and social-sharing metadata on every page. -->
+<link rel="icon" type="image/webp" href="<%= metadataLogoUrl %>" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Evidence Restaurant" />
+<meta property="og:locale" content="en_NG" />
+<meta property="og:title" content="<%= metadataOgTitle %>" />
+<meta
+  property="og:description"
+  content="Great food, premium clothing and dependable delivery from Evidence Restaurant."
+/>
+<meta property="og:url" content="<%= metadataPageUrl %>" />
+<meta property="og:image" content="<%= metadataLogoUrl %>" />
+<meta property="og:image:secure_url" content="<%= metadataLogoUrl %>" />
+<meta property="og:image:type" content="image/webp" />
+<meta property="og:image:alt" content="Evidence Restaurant company logo" />
