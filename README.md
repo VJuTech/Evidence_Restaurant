@@ -15,7 +15,7 @@ When DATABASE_URL is not configured, the app uses an in-memory development store
 
 ## Production
 
-1. Copy `.env.example` to `.env`.
+1. Configure `.env`.
 2. Configure `DATABASE_URL`, `JWT_SECRET` and service credentials.
 3. Run `pnpm migrate`.
 4. Run `pnpm start`.
