@@ -1,8 +1,10 @@
 <%
   const metadataBaseUrl =
-    typeof appUrl === "string"
-      ? appUrl.replace(/\/+$/, "")
-      : "http://localhost:3000";
+    typeof currentOrigin === "string"
+      ? currentOrigin.replace(/\/+$/, "")
+      : typeof appUrl === "string"
+        ? appUrl.replace(/\/+$/, "")
+        : "http://localhost:3000";
   const metadataPath =
     typeof currentPath === "string" ? currentPath : "/";
   const metadataTitle =
@@ -12,11 +14,12 @@
   const metadataOgTitle = metadataTitle.includes("Evidence Restaurant")
     ? metadataTitle
     : `${metadataTitle} | Evidence Restaurant`;
-  const metadataLogoUrl = `${metadataBaseUrl}/public/images/evidence-logo.webp`;
+  const metadataFaviconUrl = "/public/images/evidence-logo.webp";
+  const metadataOgImageUrl = `${metadataBaseUrl}/public/images/background1.webp`;
   const metadataPageUrl = `${metadataBaseUrl}${metadataPath}`;
 %>
-<!-- Provide the company favicon and social-sharing metadata on every page. -->
-<link rel="icon" type="image/webp" href="<%= metadataLogoUrl %>" />
+<!-- Use the company logo for the host-relative favicon and background1 for Open Graph. -->
+<link rel="icon" type="image/webp" href="<%= metadataFaviconUrl %>" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Evidence Restaurant" />
 <meta property="og:locale" content="en_NG" />
@@ -26,7 +29,7 @@
   content="Great food, premium clothing and dependable delivery from Evidence Restaurant."
 />
 <meta property="og:url" content="<%= metadataPageUrl %>" />
-<meta property="og:image" content="<%= metadataLogoUrl %>" />
-<meta property="og:image:secure_url" content="<%= metadataLogoUrl %>" />
+<meta property="og:image" content="<%= metadataOgImageUrl %>" />
+<meta property="og:image:secure_url" content="<%= metadataOgImageUrl %>" />
 <meta property="og:image:type" content="image/webp" />
-<meta property="og:image:alt" content="Evidence Restaurant company logo" />
+<meta property="og:image:alt" content="Evidence Restaurant background" />

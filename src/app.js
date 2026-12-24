@@ -35,6 +35,7 @@ export function createApp() {
 
   app.set("view engine", "ejs");
   app.set("views", path.join(__dirname, "views"));
+  app.set("trust proxy", 1);
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(compression());
   app.use(pinoHttp());
@@ -42,7 +43,11 @@ export function createApp() {
   app.use(express.urlencoded({ extended: true }));
   app.use(cookieParser());
   app.use((req, res, next) => {
+    const host = req.get("host");
     res.locals.currentPath = req.path;
+    res.locals.currentOrigin = host
+      ? `${req.protocol}://${host}`
+      : (process.env.APP_URL || "http://localhost:3000").replace(/\/+$/, "");
     next();
   });
   app.use("/public", express.static(path.join(__dirname, "public")));
