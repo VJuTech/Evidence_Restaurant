@@ -7,7 +7,11 @@ async function quote() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!response.ok) return;
+  if (!response.ok) {
+    document.getElementById("checkout-summary").innerHTML =
+      "<h2>Payment summary</h2><p>Unable to calculate your order total.</p>";
+    return;
+  }
   const cart = (await response.json()).data;
   document.getElementById("checkout-summary").innerHTML =
     `<h2>Payment summary</h2><div class="summary-row"><span>Items</span><b>₦${cart.subtotal.toLocaleString()}</b></div><div class="summary-row"><span>Discount</span><b>-₦${cart.orderDiscount.toLocaleString()}</b></div><div class="summary-row"><span>Delivery</span><b>₦${cart.deliveryFee.toLocaleString()}</b></div><div class="summary-row summary-total"><span>Payable</span><b>₦${cart.payable.toLocaleString()}</b></div><button id="place-order">Place Order</button>`;
@@ -15,25 +19,35 @@ async function quote() {
 
 // Create the order and initialize the payment attempt.
 async function placeOrder() {
+  const form = document.getElementById("checkout-form");
+  if (!form.reportValidity()) return;
   const body = Object.fromEntries(
-    new FormData(document.getElementById("checkout-form")),
+    new FormData(form),
   );
+  const placeOrderButton = document.getElementById("place-order");
+  placeOrderButton.disabled = true;
   const orderResponse = await fetch("/api/v1/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
   const orderPayload = await orderResponse.json();
-  if (!orderResponse.ok) return alert(orderPayload.message);
-  await fetch("/api/v1/payments/initialize", {
+  if (!orderResponse.ok) {
+    placeOrderButton.disabled = false;
+    return alert(orderPayload.message);
+  }
+  const paymentResponse = await fetch("/api/v1/payments/initialize", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ orderId: orderPayload.data.id }),
   });
-  alert(
-    `Order ${orderPayload.data.number} created. Payment verification required.`,
-  );
-  location.assign("/dashboard");
+  const paymentPayload = await paymentResponse.json();
+  if (!paymentResponse.ok) {
+    placeOrderButton.disabled = false;
+    return alert(paymentPayload.message);
+  }
+  placeOrderButton.textContent = "Opening payment page...";
+  location.assign(`/payment/${paymentPayload.data.id}`);
 }
 document.getElementById("checkout-form")?.addEventListener("change", quote);
 document

@@ -1,15 +1,38 @@
-import { initializePayment, verifyPayment } from "./payments.model.js";
+import {
+  confirmCustomerPayment,
+  findPaymentForCustomer,
+  initializePayment,
+  verifyPayment,
+} from "./payments.model.js";
 import { store } from "../store.js";
 
-// Initiate a server-side payment attempt.
+// Initiate a server-side bank transfer payment attempt.
 export function initialize(req, res) {
   res.status(201).json({
     success: true,
-    message: "Payment initialized",
-    data: {
-      ...initializePayment(req.body.orderId, req.user.id),
-      authorizationUrl: `${process.env.APP_URL || "http://localhost:3000"}/payments/demo`,
-    },
+    message: "Bank transfer payment initialized",
+    data: initializePayment(req.body.orderId, req.user.id),
+  });
+}
+
+// Render the dedicated bank-transfer instructions page.
+export function renderPaymentPage(req, res) {
+  const { payment, order } = findPaymentForCustomer(req.params.id, req.user.id);
+  res.render("pages/payment", {
+    title: "Complete your payment",
+    page: "payment",
+    user: req.user,
+    payment,
+    order,
+  });
+}
+
+// Let a customer report that a bank transfer has been made.
+export function confirmByCustomer(req, res) {
+  res.json({
+    success: true,
+    message: "Payment submitted for verification",
+    data: confirmCustomerPayment(req.params.id, req.user.id),
   });
 }
 

@@ -21,6 +21,7 @@ import {
   adminRoutes,
   notificationRoutes,
 } from "./Routes/index.js";
+import { renderPaymentPage } from "./Controllers/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -123,6 +124,7 @@ export function createApp() {
       user: req.user,
     }),
   );
+  app.get("/payment/:id", authenticate, renderPaymentPage);
   app.get("/products/:id", (req, res) => {
     const product = store.products.find((item) => item.id === req.params.id);
     res.render("pages/product-detail", {

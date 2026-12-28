@@ -34,6 +34,12 @@ export function updateItem(req, res) {
 // Remove a cart item.
 export function removeItem(req, res) {
   const cart = updateCartItem(req.params.id, 0);
+  if (!cart)
+    return res.status(404).json({
+      success: false,
+      message: "Cart item not found",
+      error: { code: "CART_ITEM_NOT_FOUND" },
+    });
   res.json({ success: true, message: "Cart item removed", data: cart });
 }
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <%- include('../partials/head') %>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/public/css/base.css" />
+    <link rel="stylesheet" href="/public/css/commerce.css" />
+  </head>
+  <body>
+    <!-- Render the shared navigation. -->
+    <%- include('../partials/header') %>
+    <!-- Present only the bank transfer instructions and confirmation action. -->
+    <main class="commerce-page payment-page">
+      <section class="payment-account" aria-labelledby="payment-account-title">
+        <p class="payment-account-eyebrow">Bank transfer</p>
+        <h1 id="payment-account-title">Complete your payment</h1>
+        <p class="payment-introduction">
+          Transfer the exact amount below to the PalmPay account.
+        </p>
+        <div class="payment-amount">
+          <span>Amount to transfer</span>
+          <strong>₦<%= Number(order.payable).toLocaleString() %></strong>
+        </div>
+        <dl class="payment-account-details">
+          <div>
+            <dt>Account name</dt>
+            <dd><%= payment.accountDetails.accountName %></dd>
+          </div>
+          <div>
+            <dt>Account number</dt>
+            <dd><%= payment.accountDetails.accountNumber %></dd>
+          </div>
+          <div>
+            <dt>Bank</dt>
+            <dd><%= payment.accountDetails.bankName %></dd>
+          </div>
+          <div>
+            <dt>Payment reference</dt>
+            <dd><%= order.number %></dd>
+          </div>
+        </dl>
+        <button
+          type="button"
+          id="copy-account-number"
+          class="copy-button"
+          data-account-number="<%= payment.accountDetails.accountNumber %>"
+        >
+          Copy account number
+        </button>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+        <p class="payment-account-note">
+          Use your order number as the transfer reference. Your payment will be
+          verified before the order is confirmed.
+        </p>
+        <button
+          type="button"
+          id="confirm-payment"
+          class="confirm-button"
+          data-payment-id="<%= payment.id %>"
+          <%= payment.status === "pending" ? "" : "disabled" %>
+        >
+          I have made payment
+        </button>
+        <p id="payment-confirmation-status" class="copy-status" aria-live="polite">
+          <%= payment.status === "awaiting_confirmation" ? "Payment submitted for verification." : "" %>
+        </p>
+      </section>
+    </main>
+    <!-- Render the shared footer. -->
+    <%- include('../partials/footer') %>
+    <script src="/public/js/payment.js"></script>
+    <script src="/public/js/app.js"></script>
+  </body>
+</html>
