@@ -7,6 +7,7 @@ async function copyAccountNumber() {
     if (!navigator.clipboard) throw new Error("Clipboard unavailable");
     await navigator.clipboard.writeText(button.dataset.accountNumber);
     status.textContent = "Account number copied.";
+    window.alert("Account number copied.");
   } catch {
     status.textContent =
       "Unable to copy automatically. Please copy the account number manually.";
