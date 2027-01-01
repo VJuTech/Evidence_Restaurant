@@ -159,9 +159,9 @@ if (searchTrigger && searchDialog && searchClose && searchForm && searchInput) {
   });
 }
 
-// Shuffle a product image list so each card uses a random, non-repeating deck.
-function createRandomDeck(images) {
-  const deck = [...images];
+// Shuffle product entries so each slideshow uses a random, non-repeating deck.
+function createRandomDeck(products) {
+  const deck = [...products];
   for (let index = deck.length - 1; index > 0; index -= 1) {
     const randomIndex = Math.floor(Math.random() * (index + 1));
     [deck[index], deck[randomIndex]] = [deck[randomIndex], deck[index]];
@@ -187,50 +187,76 @@ async function initializeFeatureSlideshow(container) {
     if (!response.ok)
       throw new Error(payload.message || "Unable to retrieve feature images");
 
-    const images = payload.data
-      .map((product) => product.image)
-      .filter((image) => typeof image === "string" && image.length);
-    if (!images.length) throw new Error("No feature images are available");
+    const products = payload.data.filter(
+      (product) =>
+        typeof product.name === "string" &&
+        typeof product.image === "string" &&
+        product.image.length,
+    );
+    if (!products.length) throw new Error("No feature images are available");
 
-    const loadedImages = await Promise.allSettled(images.map(preloadImage));
-    const availableImages = loadedImages
+    const loadedProducts = await Promise.allSettled(
+      products.map(async (product) => ({
+        ...product,
+        image: await preloadImage(product.image),
+      })),
+    );
+    const availableProducts = loadedProducts
       .filter((result) => result.status === "fulfilled")
       .map((result) => result.value);
-    loadedImages.forEach((result) => {
+    loadedProducts.forEach((result) => {
       if (result.status === "rejected")
         console.error(result.reason.message);
     });
-    if (!availableImages.length)
+    if (!availableProducts.length)
       throw new Error("No feature images could be loaded");
 
-    const slides = availableImages.map((url) => {
+    const isHeroSlideshow = container.classList.contains("hero-dish");
+    const slides = availableProducts.map((product) => {
       const image = document.createElement("img");
       image.className = "feature-card-slideshow__image";
-      image.src = url;
+      if (isHeroSlideshow) image.classList.add("hero-dish__image");
+      image.src = product.image;
       image.alt = "";
       image.decoding = "async";
       container.appendChild(image);
       return image;
     });
 
-    if (slides.length < 2) return;
-    let deck = createRandomDeck(availableImages);
-    let previousImage = deck.shift();
-    let activeIndex = availableImages.indexOf(previousImage);
+    let deck = createRandomDeck(availableProducts);
+    let previousProduct = deck.shift();
+    let activeIndex = availableProducts.indexOf(previousProduct);
+    const mealName = container.querySelector(".hero-dish__name");
     slides[activeIndex].classList.add("is-active");
+    if (mealName) {
+      mealName.textContent = previousProduct.name;
+      container.setAttribute(
+        "aria-label",
+        `Featured meal: ${previousProduct.name}`,
+      );
+    }
+
+    if (slides.length < 2) return;
 
     window.setInterval(() => {
       if (!deck.length) {
-        deck = createRandomDeck(availableImages);
-        if (deck[0] === previousImage) deck.push(deck.shift());
+        deck = createRandomDeck(availableProducts);
+        if (deck[0] === previousProduct) deck.push(deck.shift());
       }
 
-      const nextImage = deck.shift();
-      const nextIndex = availableImages.indexOf(nextImage);
+      const nextProduct = deck.shift();
+      const nextIndex = availableProducts.indexOf(nextProduct);
       slides[activeIndex].classList.remove("is-active");
       slides[nextIndex].classList.add("is-active");
       activeIndex = nextIndex;
-      previousImage = nextImage;
+      previousProduct = nextProduct;
+      if (mealName) {
+        mealName.textContent = nextProduct.name;
+        container.setAttribute(
+          "aria-label",
+          `Featured meal: ${nextProduct.name}`,
+        );
+      }
     }, 5500);
   } catch (error) {
     console.error("Unable to initialize feature slideshow:", error);
