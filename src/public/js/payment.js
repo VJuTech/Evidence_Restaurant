@@ -1,4 +1,4 @@
-// Copy the PalmPay account number and report the browser result.
+// Copy the Moni Point account number and report the browser result.
 async function copyAccountNumber() {
   const button = document.getElementById("copy-account-number");
   const status = document.getElementById("copy-status");

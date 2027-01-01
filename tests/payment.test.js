@@ -16,8 +16,8 @@ test("checkout opens a dedicated payment page", async () => {
     .get("/checkout")
     .set("Cookie", cookie);
   assert.equal(checkout.status, 200);
-  assert.doesNotMatch(checkout.text, /VJU TECH LIMITED/);
-  assert.doesNotMatch(checkout.text, /8943931330/);
+  assert.doesNotMatch(checkout.text, /Blessed Evidence Collection\/Eatries/);
+  assert.doesNotMatch(checkout.text, /5123986346/);
 
   await request(app)
     .post("/api/v1/cart/items")
@@ -40,18 +40,18 @@ test("checkout opens a dedicated payment page", async () => {
   assert.equal(payment.status, 201);
   assert.equal(payment.body.data.provider, "bank_transfer");
   assert.deepEqual(payment.body.data.accountDetails, {
-    accountName: "VJU TECH LIMITED",
-    accountNumber: "8943931330",
-    bankName: "Palmpay",
+    accountName: "Blessed Evidence Collection/Eatries",
+    accountNumber: "5123986346",
+    bankName: "Moni Point",
   });
 
   const paymentPage = await request(app)
     .get(`/payment/${payment.body.data.id}`)
     .set("Cookie", cookie);
   assert.equal(paymentPage.status, 200);
-  assert.match(paymentPage.text, /VJU TECH LIMITED/);
-  assert.match(paymentPage.text, /8943931330/);
-  assert.match(paymentPage.text, /Palmpay/);
+  assert.match(paymentPage.text, /Blessed Evidence Collection\/Eatries/);
+  assert.match(paymentPage.text, /5123986346/);
+  assert.match(paymentPage.text, /Moni Point/);
   assert.match(paymentPage.text, /I have made payment/);
 
   const confirmation = await request(app)
