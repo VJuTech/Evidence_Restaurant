@@ -2,5 +2,5 @@
 export const bankTransferDetails = Object.freeze({
   accountName: "Blessed Evidence Collection/Eatries",
   accountNumber: "5123986346",
-  bankName: "Moni Point",
+  bankName: "Monipoint",
 });
